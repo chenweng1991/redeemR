@@ -232,7 +232,10 @@ make_mutation_table<-function(variants,ID=""){
 #' @export
 annotate_variants_aachange <- function(variant_annotation){
     require(dndscv)
-    mitorefdb <- system.file("data", "GRCH38_MT_bioMRT_output_refcds.rda",package = "redeemR")
+    # R CMD INSTALL can combine data/*.rda into a lazy-load database.
+    reference <- new.env(parent = emptyenv())
+    utils::data("GRCH38_MT_bioMRT_output_refcds", package = "redeemR", envir = reference)
+    mitorefdb <- reference$RefCDS
     mutations_all<- make_mutation_table(variant_annotation$Variants,"")
     mito_dndsout_all <- dndscv(mutations_all,refdb=mitorefdb,numcode = 2,max_muts_per_gene_per_sample = 5000,max_coding_muts_per_sample = 5000)
     mito_aa_annotation<- mito_dndsout_all$annotmuts %>% 

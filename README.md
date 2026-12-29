@@ -73,7 +73,9 @@ RawGenotypes.Total.StrandBalance
 RawGenotypes.VerySensitive.StrandBalance
 ```
 
-Run filter2 preprocessing from the command line:
+After installing redeemR, install the command-line dependencies with
+`install.packages(c("argparse", "stringr"))` in R. Run the following from the
+repository root or use the absolute path to the script from another directory:
 
 ```bash
 Rscript scripts/redeemR2.0_preprocess.R \

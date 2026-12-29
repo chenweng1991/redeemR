@@ -18,30 +18,29 @@ End-to-end R script to preprocess **redeemV** outputs into a cleaned **redeemR**
 
 ## Requirements
 
-- **R** ≥ 4.3  
-- Packages: `argparse`, `devtools`, `stringr`, `glue`, `patchwork`, `gridExtra`, `ggplot2`
-- **redeemR** available (installed or loadable via a local path)
-
-> The script currently calls following for development purpose:
-> 
-> ```r
-> devtools::load_all("/lab/solexa_weissman/cweng/Packages/redeemR/")
-> ```
-> 
-> Replace with `library(redeemR)` if the package is installed, or point to your local checkout.
-
----
+- R ≥ 4.3
+- An installed copy of `redeemR` 2.0.0 or later and its dependencies
+- The command-line packages `argparse` and `stringr`
 
 ## Installation
 
-Clone this repository and ensure the required R packages are installed. If `redeemR` is not installed system-wide, adjust the `devtools::load_all()` path in the script to your local checkout or change to `library(redeemR)`.
+From the repository root, install the package and the command-line dependencies once:
+
+```r
+install.packages(c("argparse", "stringr", "remotes"))
+remotes::install_local(".", upgrade = "never")
+```
+
+The script uses the installed package on R's library path. You can run it from
+any directory by passing the absolute path to the script. The examples below
+use paths relative to the repository root.
 
 ---
 
 ## Command-line Usage
 
 ```bash
-Rscript preprocess_redeemr.R --name NAME --input DIR --output FILE [options]
+Rscript scripts/redeemR2.0_preprocess.R --name NAME --input DIR --output FILE [options]
 ```
 
 ### Required arguments
@@ -70,35 +69,19 @@ Rscript preprocess_redeemr.R --name NAME --input DIR --output FILE [options]
 
 **Recommended run (median-depth filtering + QC):**
 ```bash
-Rscript preprocess_redeemr.R   --name DN12   --input /path/to/redeemV_final   --output ./outputs/   --thr S   --edge-trim 9   --min-variant-depth 5   --do-median-depth-filter   --do-qc
+Rscript scripts/redeemR2.0_preprocess.R --name DN12 --input /path/to/redeemV_final --output ./outputs/DN12.rds --thr S --edge-trim 9 --min-variant-depth 5 --do-median-depth-filter --do-qc
 ```
 
 **Minimal run (no QC, no depth filtering):**
 ```bash
-Rscript preprocess_redeemr.R   -n DN12   -i /data/redeemV/DN12_final   -o ./out/
+Rscript scripts/redeemR2.0_preprocess.R -n DN12 -i /data/redeemV/DN12_final -o ./outputs/DN12.rds
 ```
 
 ---
 
 ## Programmatic Use (R)
 
-```r
-# devtools::load_all("/path/to/redeemR/")  # or library(redeemR)
-source("preprocess_redeemr.R")
-
-res <- preprocessed_redeemr(
-  name                  = "DN12",
-  input                 = "/data/redeemV/DN12_final",
-  thr                   = "S",
-  edge_trim             = 9,
-  min_variant_depth     = 5,
-  plots_dir             = "./out/plots",
-  do_median_depth_filter= TRUE,
-  do_qc                 = TRUE
-)
-
-saveRDS(res, "./out/DN12.redeemR.rds")
-```
+See the [R workflow](../README.md#r-workflow) for the equivalent package calls.
 
 ---
 
@@ -136,12 +119,3 @@ saveRDS(res, "./out/DN12.redeemR.rds")
     - Plot helpers: `MutationProfile.bulk`, `plot_depth`, `plot_variant`  
 
 Matrix dimensions are appended via `append_dim_row()` and saved as CSV.
-
----
-
-## Known Quirks / TODO
-
-- Make the `redeemR` load path configurable or switch to `library(redeemR)`.
-
-
----

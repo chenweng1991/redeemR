@@ -166,11 +166,13 @@ parser$add_argument("--do-qc", action="store_true",
 opts <- parser$parse_args()
 
 # === run ===
-# library(redeemR)
+library(redeemR)
 library(stringr)
 library(glue)
 library(patchwork)
-devtools::load_all("/lab/solexa_weissman/cweng/Packages/redeemR/")
+if (packageVersion("redeemR") < "2.0.0") {
+    stop("Please install redeemR >= 2.0.0 before running this script.")
+}
 ## derive plots_dir: always use '<dirname(output)>/plots'
 out_dir <- dirname(opts$output)
 plots_dir <- file.path(out_dir, "plots")
